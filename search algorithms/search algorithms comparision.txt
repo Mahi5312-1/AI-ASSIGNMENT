@@ -1,0 +1,7 @@
+Several uninformed search techniques, including DFS, Depth-Limited DFS, Iterative Deepening DFS (IDDFS), BFS, and Uniform Cost Search (UCS), are used to solve the Missionaries and Cannibals problem. Every algorithm uses the same state representation (M, C, boat) and uses get_successors() to produce legal next states and is_valid() to enforce constraints. The way each algorithm investigates the state space is where the differences are found.
+
+DFS employs a stack and thoroughly investigates a single path before turning around. It may explore needless deep paths and does not ensure the shortest solution, but it does require less memory. Depth-Limited DFS prevents infinite exploration by limiting search depth, but if the limit is too low, it may miss solutions. By repeatedly using depth-limited search with increasing limits, IDDFS enhances this. It ensures a solution if depth is adequate by combining the low memory consumption of DFS with the completeness of BFS.
+
+BFS investigates level by level using a queue. Because it stores all frontier nodes, it uses more memory even though it ensures the shortest path in terms of moves. The lowest-cost node is expanded first by UCS using a priority queue. UCS behaves similarly to BFS, but with extra overhead for priority handling because every move has an equal cost (1).
+
+Of these algorithms, BFS is the best choice for this problem because it is guaranteed to find the shortest solution, is complete, and is simpler and more efficient than UCS when step costs are uniform.
